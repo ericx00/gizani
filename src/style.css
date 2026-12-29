@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --text: #f0e8d6;
+  --muted: #a59d8c;
+  --accent: #ffd27a;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #000;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  z-index: 10;
+}
+
+.screen[hidden], [hidden] { display: none !important; }
+
+h1 {
+  font-size: clamp(3rem, 12vw, 7rem);
+  letter-spacing: 0.35em;
+  margin: 0 0 0 0.35em; /* balance the letter spacing */
+  font-weight: 200;
+}
+
+.tagline { margin: -0.5rem 0 0.5rem; color: var(--muted); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.85rem; }
+.lede { max-width: 32rem; line-height: 1.6; margin: 0; }
+.needs { list-style: none; padding: 0; margin: 0.5rem 0; line-height: 1.8; }
+.small { color: var(--muted); }
+
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
+
+button {
+  font: inherit;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 232, 214, 0.35);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+button:hover { border-color: var(--text); }
+button.primary { background: var(--text); color: #000; border-color: var(--text); font-weight: 600; }
+button.primary:hover { background: #fff; }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.toggle { color: var(--muted); display: inline-flex; gap: 0.5rem; align-items: center; min-height: 44px; }
+.toggle input { width: 1.2rem; height: 1.2rem; }
+
+.controls { max-width: 30rem; color: var(--muted); text-align: left; }
+.controls summary { cursor: pointer; text-align: center; min-height: 44px; line-height: 44px; }
+.controls dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 0.5rem 0 0; }
+.controls dt { color: var(--text); }
+.controls dd { margin: 0; }
+.credit { color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
+
+#stage {
+  position: fixed;
+  inset: 0;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+body.playing #stage { cursor: none; }
+
+/* The map is hidden while you play. It appears for the reveal, or with M for recording. */
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+body.revealed #map { opacity: 1; }
+/* Split screen for the trailer: left half stays black (what the player sees). */
+body.spectator #map { opacity: 1; left: 50%; width: 50%; }
+body.spectator #stage::before {
+  content: 'What you see';
+  position: absolute; left: 25%; bottom: 1.5rem; transform: translateX(-50%);
+  color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem;
+}
+body.spectator #stage::after {
+  content: "What's really there";
+  position: absolute; left: 75%; bottom: 1.5rem; transform: translateX(-50%);
+  color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem;
+}
+body.revealed #map { left: 0; width: 100%; }
+body.revealed #stage::before, body.revealed #stage::after { content: none; }
+
+.captions {
+  position: fixed;
+  left: 50%;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(40rem, 90vw);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 8px;
+  z-index: 20;
+}
+
+.overlay { background: rgba(0, 0, 0, 0.86); }
+.end { justify-content: flex-end; padding-bottom: 3rem; background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.92)); }
+.end p { max-width: 34rem; line-height: 1.6; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #map { transition: none; }
+}
